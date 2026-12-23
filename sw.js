@@ -1,4 +1,4 @@
-const V = 'log-1', FILES = ['./', 'link.html', 'boot.js', 'data.bin', 'config.js', 'outfit.woff2', 'manifest.webmanifest', 'icon-192.png'];
+const V = 'log-2', FILES = ['./', 'link.html', 'boot.js', 'data.bin', 'config.js', 'outfit.woff2', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('log-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
